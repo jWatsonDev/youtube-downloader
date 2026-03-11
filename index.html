@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+  <title>YouTube Downloader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <h1>YouTube Downloader</h1>
+    <p class="subtitle">Paste a YouTube URL and save it for offline playback.</p>
+
+    <!-- URL Input -->
+    <div class="field">
+      <label for="url-input">YouTube URL</label>
+      <input id="url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." spellcheck="false" />
+    </div>
+
+    <!-- Folder -->
+    <div class="field folder-row">
+      <label>Save to</label>
+      <div class="folder-input-row">
+        <input id="folder-display" type="text" readonly placeholder="Choose a folder..." />
+        <button id="choose-folder-btn">Browse</button>
+      </div>
+    </div>
+
+    <!-- Quality -->
+    <div class="field">
+      <label for="quality-select">Quality</label>
+      <select id="quality-select">
+        <option value="best">Best available</option>
+        <option value="1080" selected>1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+      </select>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="download-btn" class="primary" disabled>Download</button>
+      <button id="cancel-btn" class="danger" style="display:none">Cancel</button>
+      <button id="open-btn" style="display:none">Open File</button>
+    </div>
+
+    <!-- Progress -->
+    <div id="progress-section" style="display:none">
+      <div class="progress-bar-track">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+      <div id="progress-text" class="progress-text">Starting...</div>
+    </div>
+
+    <!-- Log -->
+    <div class="field">
+      <label>Log</label>
+      <div id="log" class="log"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

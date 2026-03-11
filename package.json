@@ -1,0 +1,34 @@
+{
+  "name": "youtube-downloader",
+  "version": "1.0.0",
+  "description": "Personal offline YouTube downloader using yt-dlp",
+  "main": "main.js",
+  "scripts": {
+    "start": "open -n node_modules/electron/dist/Electron.app --args $(pwd)",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.personal.youtube-downloader",
+    "productName": "YouTube Downloader",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "icon.icns",
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
